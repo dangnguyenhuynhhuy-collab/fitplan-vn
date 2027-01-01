@@ -1,0 +1,78 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/archivo/wdth.css';
+
+@custom-variant light (&:where([data-theme='light'], [data-theme='light'] *));
+
+:root {
+  color-scheme: dark;
+  --ground: #14202a;
+  --panel: #1c2b37;
+  --well: #263948;
+  --line: #365064;
+  --ink: #f1f6f8;
+  --mute: #a9bcc8;
+  --neon: #3dff9a;
+  --on-neon: #06251a;
+  --accent: #3dff9a;
+  --danger: #ff9d8f;
+  --steel: #8ba3b3;
+  --protein: #2f8fe0;
+  --carb: #d9822b;
+  --fat: #c2569b;
+  --water: #4aa8ff;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+  --ground: #e8eef0;
+  --panel: #ffffff;
+  --well: #e0e9ec;
+  --line: #bccdd4;
+  --ink: #10202b;
+  --mute: #4a606d;
+  --neon: #1fe586;
+  --on-neon: #06251a;
+  --accent: #07693b;
+  --danger: #b3261e;
+  --steel: #7b919e;
+  --protein: #1f78c8;
+  --carb: #d06a12;
+  --fat: #b0447f;
+  --water: #1f78c8;
+}
+
+@theme inline {
+  --font-sans: 'Archivo Variable', system-ui, sans-serif;
+  --color-ground: var(--ground);
+  --color-panel: var(--panel);
+  --color-well: var(--well);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-neon: var(--neon);
+  --color-on-neon: var(--on-neon);
+  --color-accent: var(--accent);
+  --color-danger: var(--danger);
+  --color-steel: var(--steel);
+}
+
+@layer base {
+  html { background: var(--ground); -webkit-text-size-adjust: 100%; }
+  body { margin: 0; min-height: 100dvh; background: var(--ground); color: var(--ink); font-size: 16px; line-height: 1.5; overflow-x: clip; }
+  button, [role='button'], summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  h1, h2, h3 { text-wrap: balance; }
+  dialog { color: var(--ink); }
+  dialog::backdrop { background: rgb(6 14 20 / 0.72); }
+}
+
+@utility wide { font-stretch: 118%; letter-spacing: -0.01em; }
+@utility num { font-variant-numeric: tabular-nums; }
+
+@keyframes sheet-in { from { transform: translateY(24px); opacity: 0; } }
+@keyframes plate-on { from { transform: translateX(14px); opacity: 0.3; } }
+dialog[open] { animation: sheet-in 0.2s ease-out; }
+.plate-on { animation: plate-on 0.25s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
