@@ -1,5 +1,5 @@
 import { LocalStorageRepository } from './localStorageRepository'
 import type { DataRepository } from './repository'
 
-/** Đổi sang Supabase: thay bằng `new SupabaseRepository(...)`. Xem docs/SUPABASE.md. */
+/** Máy luôn đọc và ghi ở đây trước, nên app chạy được khi mất mạng. Phần đồng bộ lên Supabase nằm ở cloud.ts. */
 export const repository: DataRepository = new LocalStorageRepository()

@@ -1,47 +1,30 @@
-# Nâng cấp lên Supabase
+# Tài khoản và đồng bộ
 
-Giao diện chỉ gọi `repository` trong `src/services/index.ts`, nên chỉ cần thêm một lớp mới.
+Không đăng nhập thì app vẫn chạy như cũ, dữ liệu nằm trong trình duyệt. Đăng nhập rồi thì dữ liệu được lưu thêm trên Supabase và hiện trên mọi máy dùng chung tài khoản.
 
-1. Tạo bảng, mỗi dòng là một mục dữ liệu của một người dùng:
+Dự án: `fitplan-vn`, khu vực Singapore, gói miễn phí. [Mở bảng điều khiển](https://supabase.com/dashboard/project/pvopxzrujfbwvshkhscz)
 
-```sql
-create table app_data (
-  user_id uuid references auth.users on delete cascade default auth.uid(),
-  key text not null,
-  value jsonb not null,
-  updated_at timestamptz default now(),
-  primary key (user_id, key)
-);
-alter table app_data enable row level security;
-create policy "chi chu so huu" on app_data for all
-  using (auth.uid() = user_id) with check (auth.uid() = user_id);
-```
+## Cần chỉnh trong bảng điều khiển
 
-2. Chạy `npm i @supabase/supabase-js`, rồi tạo `src/services/supabaseRepository.ts`:
+1. **Địa chỉ app**: sau khi có link web, mở [URL Configuration](https://supabase.com/dashboard/project/pvopxzrujfbwvshkhscz/auth/url-configuration), điền link vào **Site URL** và thêm vào **Redirect URLs**. Thiếu bước này thì link trong thư xác nhận và thư đặt lại mật khẩu mở sai trang.
+2. **Gửi thư cho người dùng**: dịch vụ thư có sẵn chỉ gửi tới email của thành viên dự án Supabase. Người khác sẽ không đăng ký được cho đến khi làm một trong hai cách:
+   - Khai máy chủ thư riêng ở [SMTP Settings](https://supabase.com/dashboard/project/pvopxzrujfbwvshkhscz/auth/smtp). Nên dùng cách này khi mở cho nhiều người.
+   - Tắt **Confirm email** ở [Sign In / Providers](https://supabase.com/dashboard/project/pvopxzrujfbwvshkhscz/auth/providers). Nhanh, nhưng ai cũng đăng ký được bằng email không phải của mình, và người quên mật khẩu không nhận được thư.
 
-```ts
-import type { SupabaseClient } from '@supabase/supabase-js'
-import type { AppState } from '../types'
-import type { DataRepository } from './repository'
+Gói miễn phí tạm dừng dự án nếu cả tuần gần như không có ai dùng. Khi đó app vẫn chạy bằng dữ liệu trên máy; vào bảng điều khiển bấm **Resume project** để đồng bộ lại.
 
-export class SupabaseRepository implements DataRepository {
-  constructor(private db: SupabaseClient) {}
-  async load() {
-    const { data, error } = await this.db.from('app_data').select('key, value')
-    if (error) throw error
-    return Object.fromEntries(data.map((r) => [r.key, r.value])) as Partial<AppState>
-  }
-  async save<K extends keyof AppState>(key: K, value: AppState[K]) {
-    const { error } = await this.db.from('app_data').upsert({ key, value, updated_at: new Date().toISOString() })
-    if (error) throw error
-  }
-  async clear() {
-    const { error } = await this.db.from('app_data').delete().neq('key', '')
-    if (error) throw error
-  }
-}
-```
+## Cách hoạt động
 
-3. Đổi dòng export trong `src/services/index.ts`. Cần thêm màn hình đăng nhập trước khi `AppProvider` gọi `load()`, và xử lý lỗi mạng ở đó.
+- Trạng thái app được chia thành mục nhỏ (`src/lib/entries.ts`), ví dụ `profile`, `water/2027-01-01`, `sessions/<id>`. Mỗi mục là một dòng trong bảng `app_entries`.
+- Máy luôn ghi vào localStorage trước, ghi sổ mục vừa sửa (`src/services/cloudMeta.ts`) rồi gửi sau 1,5 giây. Mất mạng thì gửi khi có mạng lại.
+- Hai máy sửa hai mục khác nhau thì giữ cả hai. Cùng một mục thì bản sửa sau được giữ, kể cả khi bản cũ gửi lên muộn hơn.
+- Đăng xuất sẽ xóa dữ liệu khỏi máy đó, bản trên tài khoản vẫn còn.
 
-Khi dữ liệu lớn dần, tách `sessions`, `foodLog` và `weights` thành bảng riêng. Chỉ lớp repository phải thay đổi.
+## Bảo mật
+
+- Luật truy cập (RLS) chỉ cho mỗi người đọc và ghi dữ liệu của chính mình. Người chưa đăng nhập không đọc được gì.
+- Khóa trong `src/services/cloudConfig.ts` là khóa công khai, được phép nằm trong mã. Không bao giờ đưa khóa `secret` hoặc `service_role` vào kho này.
+
+## Dùng dự án Supabase khác
+
+Chạy file trong `supabase/migrations/` trên dự án mới, rồi đặt hai biến `VITE_SUPABASE_URL` và `VITE_SUPABASE_PUBLISHABLE_KEY` trước khi build.

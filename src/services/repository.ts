@@ -1,8 +1,7 @@
 import type { AppState } from '../types'
 
 /**
- * Hợp đồng lưu trữ. Giao diện chỉ gọi qua đây và mọi hàm đều bất đồng bộ,
- * nên chuyển sang Supabase chỉ cần viết một lớp mới rồi đổi dòng export trong `index.ts`.
+ * Hợp đồng lưu trữ trên máy. Giao diện chỉ gọi qua đây và mọi hàm đều bất đồng bộ.
  */
 export interface DataRepository {
   load(): Promise<Partial<AppState>>

@@ -1,16 +1,20 @@
 import { useState } from 'react'
+import { AuthModal } from '../account/AuthModal'
 import { Logo } from '../../components/Navigation'
 import { Button } from '../../components/ui'
 import { DEFAULT_PROFILE } from '../../data/demo'
 import { PLAN_META } from '../../data/plans'
 import { branchOf } from '../../lib/workout'
 import { useApp } from '../../store/AppProvider'
+import { useCloud } from '../../store/CloudProvider'
 import type { Profile } from '../../types'
 import { BodyMetrics } from './BodyMetrics'
 import { BodyFields, GoalFields } from './ProfileForm'
 
 export function Onboarding({ onDone }: { onDone: () => void }) {
   const { startFresh, startDemo } = useApp()
+  const { enabled, account } = useCloud()
+  const [signingIn, setSigningIn] = useState(false)
   const [step, setStep] = useState<0 | 1>(0)
   const [draft, setDraft] = useState<Profile>(DEFAULT_PROFILE)
   const patch = (p: Partial<Profile>) => setDraft((d) => ({ ...d, ...p }))
@@ -32,7 +36,8 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
           </div>
           <div className="mt-6 grid gap-2">
             <Button variant="primary" className="min-h-13 text-lg" onClick={() => go(1)}>Tiếp tục</Button>
-            <Button variant="ghost" onClick={() => { startDemo(draft); onDone() }}>Xem thử với dữ liệu mẫu</Button>
+            {enabled && !account && <Button onClick={() => setSigningIn(true)}>Đã có tài khoản? Đăng nhập</Button>}
+            {!account && <Button variant="ghost" onClick={() => { startDemo(draft); onDone() }}>Xem thử với dữ liệu mẫu</Button>}
           </div>
         </>
       ) : (
@@ -45,6 +50,7 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
           </div>
         </>
       )}
+      {signingIn && <AuthModal initial="signin" onClose={() => setSigningIn(false)} />}
     </main>
   )
 }

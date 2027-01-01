@@ -1,7 +1,7 @@
 # FitPlan VN
 
 Ứng dụng tập gym tiếng Việt, ưu tiên điện thoại, cài được lên màn hình chính (PWA) và dùng được khi mất mạng.
-React 19, Vite, TypeScript, Tailwind CSS 4, lucide-react, recharts.
+React 19, Vite, TypeScript, Tailwind CSS 4, lucide-react, recharts. Tài khoản và đồng bộ dùng Supabase.
 
 ## Chạy
 
@@ -16,7 +16,13 @@ npm test           # kiểm tra công thức, thực đơn, dữ liệu
 npm run prompts    # xuất lại câu lệnh tạo video vào docs/
 ```
 
-Muốn cài lên điện thoại, đưa thư mục `dist/` lên một địa chỉ HTTPS bất kỳ (Vercel, Netlify, Cloudflare Pages...), mở bằng trình duyệt rồi chọn **Thêm vào màn hình chính**.
+## Đưa lên mạng
+
+Supabase giữ tài khoản và dữ liệu. Trang web cần một chỗ đặt riêng, ví dụ Netlify:
+
+1. Trên Netlify, tạo dự án mới từ kho GitHub này. Lệnh build và thư mục đã khai sẵn trong `netlify.toml`.
+2. Mở link HTTPS nhận được trên điện thoại rồi chọn **Thêm vào màn hình chính**.
+3. Khai link đó cho Supabase theo [docs/SUPABASE.md](docs/SUPABASE.md) để thư xác nhận mở đúng trang.
 
 ## Cấu trúc
 
@@ -25,10 +31,11 @@ src/
   types/        kiểu dữ liệu dùng chung
   data/         exercises.ts, plans.ts, foods.ts, menus.ts, demo.ts, videoPrompts.ts
   lib/          tính toán thuần: health (BMI/BMR/TDEE/macro), menu, workout, date, video
-  services/     DataRepository và bản localStorage
-  store/        AppProvider (trạng thái), TimerProvider (đồng hồ nghỉ)
+  services/     lưu trên máy (localStorage) và đồng bộ Supabase (cloud.ts)
+  store/        AppProvider (trạng thái), CloudProvider (tài khoản), TimerProvider (đồng hồ nghỉ)
   components/   nút, modal, điều hướng, trình phát video
-  features/     profile, workout, library, nutrition, progress
+  features/     account, profile, workout, library, nutrition, progress
+supabase/       bảng dữ liệu và luật truy cập
 public/videos/  video 3D: nam/ và nu/ (.mp4, ảnh bìa .jpg)
 ```
 
@@ -55,4 +62,4 @@ Mô hình cơ thể dùng dữ liệu BodyParts3D © DBCLS, giấy phép CC BY 4
 - Không cắt calo khi người dùng dưới 18 tuổi hoặc BMI dưới 18,5. Không đặt mục tiêu dưới 1.200 kcal (nữ) hoặc 1.500 kcal (nam).
 - Giá trị dinh dưỡng trong `foods.ts` là số tham khảo.
 
-Chuyển sang Supabase: xem [docs/SUPABASE.md](docs/SUPABASE.md).
+Tài khoản và đồng bộ: xem [docs/SUPABASE.md](docs/SUPABASE.md).

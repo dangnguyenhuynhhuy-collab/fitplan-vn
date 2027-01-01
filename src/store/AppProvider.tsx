@@ -20,6 +20,7 @@ function useAppStore() {
   const [today, setToday] = useState(() => toKey(new Date()))
   const [toast, setToast] = useState<Toast | null>(null)
   const ref = useRef<AppState | null>(null)
+  const onEdit = useRef<((before: AppState, after: AppState) => void) | null>(null)
 
   const notify = useCallback((text: string, undo?: () => void) => setToast({ id: uid(), text, undo }), [])
   const dismissToast = useCallback(() => setToast(null), [])
@@ -61,13 +62,28 @@ function useAppStore() {
     ref.current = next
     setState(next)
     persist(key, value)
+    onEdit.current?.(current, next)
+  }, [persist])
+
+  const write = useCallback((next: AppState) => {
+    const before = ref.current
+    ref.current = next
+    setState(next)
+    for (const key of Object.keys(next) as (keyof AppState)[]) if (next[key] !== before?.[key]) persist(key, next[key])
   }, [persist])
 
   const replaceAll = useCallback((next: AppState) => {
-    ref.current = next
-    setState(next)
-    for (const key of Object.keys(next) as (keyof AppState)[]) persist(key, next[key])
-  }, [persist])
+    const before = ref.current
+    write(next)
+    if (before) onEdit.current?.(before, next)
+  }, [write])
+
+  /** Cửa dành cho phần đồng bộ: đọc trạng thái mới nhất, ghi dữ liệu từ máy chủ, nghe người dùng sửa. */
+  const remote = useMemo(() => ({
+    get: () => ref.current!,
+    set: (next: AppState) => { if (next !== ref.current) write(next) },
+    onEdit,
+  }), [write])
 
   const actions = useMemo(() => {
     const logWeight = (date: string, kg: number) => {
@@ -142,7 +158,7 @@ function useAppStore() {
     }
   }, [update, replaceAll, notify])
 
-  return { state, today, toast, notify, dismissToast, ...actions }
+  return { state, today, toast, notify, dismissToast, remote, ...actions }
 }
 
 type Store = ReturnType<typeof useAppStore>

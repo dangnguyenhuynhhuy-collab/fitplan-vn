@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 import { BottomNav, Logo, Sidebar, TABS, type TabId } from './components/Navigation'
 import { RestTimerBar } from './components/RestTimerBar'
 import { Toast } from './components/Toast'
+import { CloudDialogs } from './features/account/CloudDialogs'
 import { LibraryPage } from './features/library/LibraryPage'
 import { Onboarding } from './features/profile/Onboarding'
 import { ProfilePage } from './features/profile/ProfilePage'
@@ -33,7 +34,7 @@ export function App() {
     scrollTo({ top: 0 })
   }
 
-  if (!state.settings.onboarded) return <><Onboarding onDone={() => select('tap-luyen')} /><Toast /></>
+  if (!state.settings.onboarded) return <><Onboarding onDone={() => select('tap-luyen')} /><CloudDialogs /><Toast /></>
 
   return (
     <div className="lg:flex">
@@ -52,6 +53,7 @@ export function App() {
       </div>
       <RestTimerBar />
       <BottomNav active={tab} onSelect={select} />
+      <CloudDialogs />
       <Toast />
     </div>
   )
