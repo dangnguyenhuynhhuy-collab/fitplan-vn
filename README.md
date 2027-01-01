@@ -18,11 +18,11 @@ npm run prompts    # xuất lại câu lệnh tạo video vào docs/
 
 ## Đưa lên mạng
 
-Supabase giữ tài khoản và dữ liệu. Trang web cần một chỗ đặt riêng, ví dụ Netlify:
+Web chạy bằng GitHub Pages: https://dangnguyenhuynhhuy-collab.github.io/fitplan-vn/
 
-1. Trên Netlify, tạo dự án mới từ kho GitHub này. Lệnh build và thư mục đã khai sẵn trong `netlify.toml`.
-2. Mở link HTTPS nhận được trên điện thoại rồi chọn **Thêm vào màn hình chính**.
-3. Khai link đó cho Supabase theo [docs/SUPABASE.md](docs/SUPABASE.md) để thư xác nhận mở đúng trang.
+Mỗi lần đẩy mã lên nhánh `main`, `.github/workflows/pages.yml` chạy kiểm tra, build rồi cập nhật web. Mở link trên điện thoại và chọn **Thêm vào màn hình chính** để cài như app.
+
+Supabase giữ tài khoản và dữ liệu, xem [docs/SUPABASE.md](docs/SUPABASE.md).
 
 ## Cấu trúc
 

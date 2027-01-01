@@ -6,7 +6,7 @@ Dự án: `fitplan-vn`, khu vực Singapore, gói miễn phí. [Mở bảng đi�
 
 ## Cần chỉnh trong bảng điều khiển
 
-1. **Địa chỉ app**: sau khi có link web, mở [URL Configuration](https://supabase.com/dashboard/project/pvopxzrujfbwvshkhscz/auth/url-configuration), điền link vào **Site URL** và thêm vào **Redirect URLs**. Thiếu bước này thì link trong thư xác nhận và thư đặt lại mật khẩu mở sai trang.
+1. **Địa chỉ app**: mở [URL Configuration](https://supabase.com/dashboard/project/pvopxzrujfbwvshkhscz/auth/url-configuration), điền `https://dangnguyenhuynhhuy-collab.github.io/fitplan-vn/` vào **Site URL** và thêm vào **Redirect URLs**. Thiếu bước này thì link trong thư xác nhận và thư đặt lại mật khẩu mở sai trang.
 2. **Gửi thư cho người dùng**: dịch vụ thư có sẵn chỉ gửi tới email của thành viên dự án Supabase. Người khác sẽ không đăng ký được cho đến khi làm một trong hai cách:
    - Khai máy chủ thư riêng ở [SMTP Settings](https://supabase.com/dashboard/project/pvopxzrujfbwvshkhscz/auth/smtp). Nên dùng cách này khi mở cho nhiều người.
    - Tắt **Confirm email** ở [Sign In / Providers](https://supabase.com/dashboard/project/pvopxzrujfbwvshkhscz/auth/providers). Nhanh, nhưng ai cũng đăng ký được bằng email không phải của mình, và người quên mật khẩu không nhận được thư.
