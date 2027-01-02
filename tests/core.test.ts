@@ -98,6 +98,23 @@ describe('dữ liệu', () => {
   })
 })
 
+describe('khối lượng tập mỗi tuần', () => {
+  it('không nhóm cơ nào quá 20 hiệp, ngực lưng vai chân đều có ít nhất 6 hiệp trong 2 buổi', () => {
+    for (const branch of Object.keys(PLAN_META) as BranchKey[]) {
+      // Chỉ đếm cơ chính của từng bài.
+      const perDay = (muscle: string) => defaultPlan(branch)
+        .map((d) => d.items.filter((i) => EXERCISE_BY_ID[i.exerciseId]!.muscle === muscle).reduce((n, i) => n + i.sets, 0))
+        .filter((n) => n > 0)
+      const weekly = (muscle: string) => perDay(muscle).reduce((a, b) => a + b, 0)
+      for (const muscle of ['Ngực', 'Lưng', 'Vai', 'Chân', 'Mông', 'Tay', 'Bụng']) expect(weekly(muscle), `${branch} ${muscle}`).toBeLessThanOrEqual(20)
+      for (const muscle of ['Ngực', 'Lưng', 'Vai', 'Chân']) {
+        expect(weekly(muscle), `${branch} ${muscle}`).toBeGreaterThanOrEqual(6)
+        expect(perDay(muscle).length, `${branch} ${muscle}`).toBeGreaterThanOrEqual(2)
+      }
+    }
+  })
+})
+
 describe('tiện ích', () => {
   it('đọc mọi dạng link YouTube', () => {
     for (const u of ['https://www.youtube.com/watch?v=QQYaRhMLDuo&t=3', 'https://youtu.be/QQYaRhMLDuo?si=x', 'https://m.youtube.com/shorts/QQYaRhMLDuo', 'https://www.youtube.com/embed/QQYaRhMLDuo'])

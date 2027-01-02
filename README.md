@@ -58,7 +58,7 @@ Mô hình cơ thể dùng dữ liệu BodyParts3D © DBCLS, giấy phép CC BY 4
 ## Các con số trong app
 
 - BMR theo Mifflin-St Jeor, TDEE = BMR × 1,2 / 1,375 / 1,55 / 1,725.
-- Cơ to: TDEE + 300 kcal, đạm 2 g/kg. Slimfit: TDEE − 350 kcal, đạm 1,8 g/kg. Béo 25% calo, còn lại là tinh bột. Đạm tối đa 35% calo.
+- Nam cơ to và nữ mông to: TDEE + 300 kcal, đạm 2 g/kg. Slimfit: TDEE − 350 kcal, đạm 1,8 g/kg. Béo 25% calo, còn lại là tinh bột. Đạm tối đa 35% calo.
 - Không cắt calo khi người dùng dưới 18 tuổi hoặc BMI dưới 18,5. Không đặt mục tiêu dưới 1.200 kcal (nữ) hoặc 1.500 kcal (nam).
 - Giá trị dinh dưỡng trong `foods.ts` là số tham khảo.
 

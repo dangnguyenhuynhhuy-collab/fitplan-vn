@@ -60,7 +60,7 @@ export function LibraryPage() {
         </div>
         <div className="grid grid-cols-3 gap-2">
           <Select label="Giới tính" value={filters.gender} onChange={(gender) => patch({ gender })} options={[['all', 'Cả hai'], ['male', 'Nam'], ['female', 'Nữ']]} />
-          <Select label="Phong cách" value={filters.goal} onChange={(goal) => patch({ goal })} options={[['all', 'Cả hai'], ['bulk', 'Cơ to'], ['slim', 'Slimfit']]} />
+          <Select label="Phong cách" value={filters.goal} onChange={(goal) => patch({ goal })} options={[['all', 'Cả hai'], ['bulk', 'Tăng cơ'], ['slim', 'Slimfit']]} />
           <Select<Equipment | 'all'> label="Dụng cụ" value={filters.equipment} onChange={(equipment) => patch({ equipment })} options={[['all', 'Tất cả'], ...EQUIPMENT.map((e): [Equipment, string] => [e, e])]} />
         </div>
       </search>

@@ -11,7 +11,9 @@ export function GoalFields({ value, onChange }: Props) {
         options={[{ value: 'male', label: 'Nam' }, { value: 'female', label: 'Nữ' }]} />
       <Choice<Goal> legend="Phong cách hình thể" columns={1} value={value.goal} onChange={(goal) => onChange({ goal })}
         options={[
-          { value: 'bulk', label: 'Phát triển cơ to', hint: 'Tạ nặng đến vừa, tăng dần mức tạ, ăn dư nhẹ' },
+          value.gender === 'female'
+            ? { value: 'bulk', label: 'Tập mông to', hint: 'Ưu tiên mông đùi, tăng dần mức tạ, ăn dư nhẹ' }
+            : { value: 'bulk', label: 'Phát triển cơ to', hint: 'Tạ nặng đến vừa, tăng dần mức tạ, ăn dư nhẹ' },
           { value: 'slim', label: 'Slimfit', hint: 'Siết nét, đốt mỡ, nhịp nhanh, ăn hụt nhẹ' },
         ]} />
     </div>

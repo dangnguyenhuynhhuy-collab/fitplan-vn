@@ -1,4 +1,4 @@
-import type { Activity, Gender, Goal, Macros, Profile } from '../types'
+import type { Activity, Gender, Macros, Profile } from '../types'
 
 export const ACTIVITY: Record<Activity, { label: string; hint: string; factor: number }> = {
   sedentary: { label: 'Ít vận động', hint: 'Ngồi nhiều, hầu như không tập', factor: 1.2 },
@@ -8,7 +8,6 @@ export const ACTIVITY: Record<Activity, { label: string; hint: string; factor: n
 }
 
 export const GENDER_LABEL: Record<Gender, string> = { male: 'Nam', female: 'Nữ' }
-export const GOAL_LABEL: Record<Goal, string> = { bulk: 'Phát triển cơ to', slim: 'Slimfit' }
 
 export function bmi(p: Pick<Profile, 'heightCm' | 'weightKg'>): number {
   return p.weightKg / (p.heightCm / 100) ** 2
