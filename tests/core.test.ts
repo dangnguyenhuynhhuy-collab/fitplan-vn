@@ -10,7 +10,7 @@ import { addDays, weekKeys, weekdayIndex } from '../src/lib/date'
 import { bmr, nutritionTarget, tdee } from '../src/lib/health'
 import { buildMenu, sumMacros } from '../src/lib/menu'
 import { guideVideo, youtubeId } from '../src/lib/video'
-import { isTimed, minReps, streak } from '../src/lib/workout'
+import { branchOf, isTimed, minReps, streak } from '../src/lib/workout'
 import { parseNumber } from '../src/lib/format'
 import type { Activity, BranchKey, Gender, Goal, Profile, Session } from '../src/types'
 
@@ -76,8 +76,8 @@ describe('dữ liệu', () => {
       for (const id of GUIDE_VIDEOS[g])
         for (const ext of ['mp4', 'jpg']) expect(existsSync(`public/${guideVideo(id, g)}.${ext}`), `${g} ${id}.${ext}`).toBe(true)
   })
-  it('4 giáo án đủ 7 ngày, đúng giới tính, đúng khoảng nghỉ và số lần lặp', () => {
-    const reps: Record<BranchKey, [number, number]> = { 'male-bulk': [6, 12], 'male-slim': [12, 15], 'female-bulk': [8, 12], 'female-slim': [12, 20] }
+  it('giáo án nào cũng đủ 7 ngày, đúng giới tính, đúng khoảng nghỉ và số lần lặp', () => {
+    const reps: Record<BranchKey, [number, number]> = { 'male-bulk': [6, 12], 'male-bulk-single': [6, 12], 'male-slim': [12, 15], 'female-bulk': [8, 12], 'female-slim': [12, 20] }
     for (const branch of Object.keys(PLAN_META) as BranchKey[]) {
       const plan = defaultPlan(branch)
       expect(plan).toHaveLength(7)
@@ -99,7 +99,7 @@ describe('dữ liệu', () => {
 })
 
 describe('khối lượng tập mỗi tuần', () => {
-  it('không nhóm cơ nào quá 20 hiệp, ngực lưng vai chân đều có ít nhất 6 hiệp trong 2 buổi', () => {
+  it('không nhóm cơ nào quá 20 hiệp, ngực lưng vai chân đều có ít nhất 6 hiệp, trong 2 buổi nếu không chọn kiểu mỗi buổi một nhóm cơ', () => {
     for (const branch of Object.keys(PLAN_META) as BranchKey[]) {
       // Chỉ đếm cơ chính của từng bài.
       const perDay = (muscle: string) => defaultPlan(branch)
@@ -109,7 +109,7 @@ describe('khối lượng tập mỗi tuần', () => {
       for (const muscle of ['Ngực', 'Lưng', 'Vai', 'Chân', 'Mông', 'Tay', 'Bụng']) expect(weekly(muscle), `${branch} ${muscle}`).toBeLessThanOrEqual(20)
       for (const muscle of ['Ngực', 'Lưng', 'Vai', 'Chân']) {
         expect(weekly(muscle), `${branch} ${muscle}`).toBeGreaterThanOrEqual(6)
-        expect(perDay(muscle).length, `${branch} ${muscle}`).toBeGreaterThanOrEqual(2)
+        expect(perDay(muscle).length, `${branch} ${muscle}`).toBeGreaterThanOrEqual(branch === 'male-bulk-single' ? 1 : 2)
       }
     }
   })
@@ -139,9 +139,15 @@ describe('tiện ích', () => {
     expect(streak(week.filter((x) => x.date !== '2026-12-30'), 'male-bulk', () => plan, '2027-01-01')).toBe(0)
     expect(streak([], 'male-bulk', () => plan, '2027-01-01')).toBe(0)
   })
-  const branches = ['male-bulk', 'male-slim', 'female-bulk', 'female-slim'] as const
-  const choice = (b: BranchKey) => { const [gender, goal] = b.split('-') as [Gender, Goal]; return { gender, goal } }
-  it('đổi giới tính hoặc mục tiêu không làm mất chuỗi ngày tập', () => {
+  const branches = ['male-bulk', 'male-bulk-single', 'male-slim', 'female-bulk', 'female-slim'] as const
+  const choice = (b: BranchKey) => { const [gender, goal, split] = b.split('-') as [Gender, Goal, 'single'?]; return { gender, goal, ...(split ? { split } : {}) } }
+  it('cách chia buổi chỉ đổi giáo án của nam cơ to', () => {
+    expect(branchOf({ gender: 'male', goal: 'bulk', split: 'single' })).toBe('male-bulk-single')
+    expect(branchOf({ gender: 'male', goal: 'bulk' })).toBe('male-bulk')
+    expect(branchOf({ gender: 'male', goal: 'slim', split: 'single' })).toBe('male-slim')
+    expect(branchOf({ gender: 'female', goal: 'bulk', split: 'single' })).toBe('female-bulk')
+  })
+  it('đổi giới tính, mục tiêu hoặc cách chia buổi không làm mất chuỗi ngày tập', () => {
     for (let i = 0; i < 7; i++) for (const from of branches) {
       const today = addDays('2027-01-01', i)
       const { sessions } = demoState(today, 'dark', choice(from))

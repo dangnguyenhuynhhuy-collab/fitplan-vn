@@ -1,5 +1,5 @@
 import { addDays, weekdayIndex } from '../lib/date'
-import type { AppState, BranchKey, Profile, Session, WeightEntry } from '../types'
+import type { AppState, BodyKey, Profile, Session, WeightEntry } from '../types'
 import { branchOf, summarize } from '../lib/workout'
 import { defaultPlan } from './plans'
 
@@ -13,10 +13,10 @@ export const emptyState = (): AppState => ({
   plans: {}, sessions: [], ticks: {}, foodLog: {}, water: {}, weights: [],
 })
 
-type Choice = Pick<Profile, 'gender' | 'goal'>
+type Choice = Pick<Profile, 'gender' | 'goal' | 'split'>
 
 /** Người mẫu cho từng giáo án; `from` là cân nặng 12 tuần trước. */
-const DEMO_BODY: Record<BranchKey, Pick<Profile, 'name' | 'heightCm' | 'weightKg' | 'age'> & { from: number }> = {
+const DEMO_BODY: Record<BodyKey, Pick<Profile, 'name' | 'heightCm' | 'weightKg' | 'age'> & { from: number }> = {
   'male-bulk': { name: 'Minh', heightCm: 172, weightKg: 70.4, age: 26, from: 67 },
   'male-slim': { name: 'Minh', heightCm: 172, weightKg: 71.2, age: 26, from: 75.6 },
   'female-bulk': { name: 'Linh', heightCm: 160, weightKg: 52.4, age: 25, from: 50 },
@@ -24,10 +24,10 @@ const DEMO_BODY: Record<BranchKey, Pick<Profile, 'name' | 'heightCm' | 'weightKg
 }
 
 /** Dữ liệu mẫu theo đúng giới tính và mục tiêu đang chọn: 12 tuần cân nặng và 6 tuần tập, tính lùi từ hôm nay. */
-export function demoState(today: string, theme: AppState['settings']['theme'], { gender, goal }: Choice): AppState {
-  const branch = branchOf({ gender, goal })
-  const { from, ...body } = DEMO_BODY[branch]
-  const profile: Profile = { ...body, gender, goal, activity: 'moderate' }
+export function demoState(today: string, theme: AppState['settings']['theme'], { gender, goal, split }: Choice): AppState {
+  const branch = branchOf({ gender, goal, split })
+  const { from, ...body } = DEMO_BODY[`${gender}-${goal}`]
+  const profile: Profile = { ...body, gender, goal, activity: 'moderate', ...(split ? { split } : {}) }
 
   const wobble = [0, 0.3, -0.2, 0.4, 0.1, -0.3, 0.2]
   const weights: WeightEntry[] = []

@@ -17,9 +17,9 @@ export function ProfilePage() {
   const { profile, settings } = state
   const dark = settings.theme === 'dark'
   const changePlan = (patch: Partial<Profile>) => {
-    const { gender, goal } = profile
+    const { gender, goal, split } = profile
     setProfile(patch)
-    notify(`Đã chuyển sang giáo án ${PLAN_META[branchOf({ ...profile, ...patch })].name}`, () => setProfile({ gender, goal }))
+    notify(`Đã chuyển sang giáo án ${PLAN_META[branchOf({ ...profile, ...patch })].name}`, () => setProfile({ gender, goal, split }))
   }
   return (
     <>

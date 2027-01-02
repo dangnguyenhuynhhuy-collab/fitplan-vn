@@ -1,7 +1,10 @@
 import type { BranchKey, PlanItem, Profile, Session, WeekPlan } from '../types'
 import { addDays, weekdayIndex, weekStart } from './date'
 
-export const branchOf = (p: Pick<Profile, 'gender' | 'goal'>): BranchKey => `${p.gender}-${p.goal}`
+export const hasSplitChoice = (p: Pick<Profile, 'gender' | 'goal'>) => p.gender === 'male' && p.goal === 'bulk'
+
+export const branchOf = (p: Pick<Profile, 'gender' | 'goal' | 'split'>): BranchKey =>
+  hasSplitChoice(p) && p.split === 'single' ? 'male-bulk-single' : `${p.gender}-${p.goal}`
 
 export const isTimed = (reps: string) => /giây|phút/.test(reps)
 

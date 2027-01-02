@@ -1,7 +1,10 @@
 export type Gender = 'male' | 'female'
 export type Goal = 'bulk' | 'slim'
 export type Activity = 'sedentary' | 'light' | 'moderate' | 'heavy'
-export type BranchKey = `${Gender}-${Goal}`
+/** Cách chia buổi: `week2` tập mỗi nhóm cơ 2 buổi một tuần, `single` mỗi buổi một nhóm cơ. */
+export type Split = 'week2' | 'single'
+export type BodyKey = `${Gender}-${Goal}`
+export type BranchKey = BodyKey | 'male-bulk-single'
 
 export interface Profile {
   name: string
@@ -11,6 +14,8 @@ export interface Profile {
   weightKg: number
   age: number
   activity: Activity
+  /** Chỉ dùng cho nam cơ to. Không có nghĩa là `week2`. */
+  split?: Split
 }
 
 export type MuscleGroup = 'Ngực' | 'Lưng' | 'Chân' | 'Mông' | 'Vai' | 'Tay' | 'Bụng' | 'Cardio'

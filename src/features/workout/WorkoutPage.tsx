@@ -6,7 +6,7 @@ import { EXERCISE_BY_ID } from '../../data/exercises'
 import { PLAN_META } from '../../data/plans'
 import { formatLong, formatShort, weekdayIndex, weekKeys } from '../../lib/date'
 import { fmt } from '../../lib/format'
-import { estimateMinutes, lastWeight, streak, summarize } from '../../lib/workout'
+import { estimateMinutes, hasSplitChoice, lastWeight, streak, summarize } from '../../lib/workout'
 import { useApp } from '../../store/AppProvider'
 import { useTimer } from '../../store/TimerProvider'
 import type { Exercise, PlanItem } from '../../types'
@@ -135,9 +135,9 @@ export function WorkoutPage({ onOpenProfile }: { onOpenProfile: () => void }) {
           <Panel title="Giáo án">
             <p className="font-semibold">{meta.name}</p>
             <p className="text-mute">{meta.summary}. Mỗi hiệp {meta.reps}.</p>
-            {branch.endsWith('bulk') && <p className="mt-2 text-mute">Khi làm đủ số lần ở mọi hiệp, tăng mức tạ một nấc cho buổi sau.</p>}
+            {state.profile.goal === 'bulk' && <p className="mt-2 text-mute">Khi làm đủ số lần ở mọi hiệp, tăng mức tạ một nấc cho buổi sau.</p>}
             <div className="mt-3 grid gap-2">
-              <Button onClick={onOpenProfile}>Đổi giới tính hoặc mục tiêu</Button>
+              <Button onClick={onOpenProfile}>{hasSplitChoice(state.profile) ? 'Đổi mục tiêu hoặc cách chia buổi' : 'Đổi giới tính hoặc mục tiêu'}</Button>
               {state.plans[branch] && <Button onClick={() => setConfirmReset(true)}><RotateCcw size={18} /> Khôi phục giáo án gốc</Button>}
             </div>
           </Panel>

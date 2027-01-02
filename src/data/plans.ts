@@ -10,6 +10,7 @@ export interface PlanMeta {
 
 export const PLAN_META: Record<BranchKey, PlanMeta> = {
   'male-bulk': { name: 'Nam, phát triển cơ to', summary: 'Push / Pull / Legs, thêm một buổi thân trên và một buổi thân dưới', reps: '6–12 lần', rest: [90, 120] },
+  'male-bulk-single': { name: 'Nam, cơ to, mỗi buổi một nhóm cơ', summary: 'Ngực, lưng xô, vai, chân, tay, nghỉ cuối tuần', reps: '6–12 lần', rest: [90, 120] },
   'male-slim': { name: 'Nam, Slimfit', summary: 'Upper / Lower và toàn thân, có superset và HIIT cuối buổi', reps: '12–15 lần', rest: [45, 60] },
   'female-bulk': { name: 'Nữ, tập mông to', summary: 'Ba buổi mông đùi, hai buổi thân trên tạo dáng đồng hồ cát', reps: '8–12 lần', rest: [90, 90] },
   'female-slim': { name: 'Nữ, Slimfit', summary: 'Toàn thân và cơ lõi, kết hợp cardio kháng lực nhẹ', reps: '12–20 lần', rest: [30, 60] },
@@ -60,6 +61,44 @@ const SOURCE: Record<BranchKey, ReturnType<typeof day>[]> = {
       ['calf-raise', 3, '12', 50, 90],
       ['cable-crunch', 3, '12', 30, 90],
     ]),
+    REST('Giãn cơ 10–15 phút'),
+  ],
+  'male-bulk-single': [
+    day('Ngực', 'Ngực giữa, ngực trên', [
+      ['bench-press', 4, '6–8', 60, 120],
+      ['incline-db-press', 4, '8–10', 20, 120],
+      ['pec-deck', 4, '10–12', 45, 90],
+      ['cable-crunch', 3, '12', 30, 90],
+    ]),
+    day('Lưng xô', 'Lưng rộng, lưng dày', [
+      ['deadlift', 3, '6', 90, 120],
+      ['pull-up', 3, '6–8', 0, 120],
+      ['barbell-row', 4, '8–10', 50, 120],
+      ['lat-pulldown', 3, '10–12', 50, 90],
+      ['cable-row', 3, '8–10', 50, 90],
+    ]),
+    day('Vai', 'Vai trước, vai giữa, vai sau', [
+      ['overhead-press', 4, '6–8', 35, 120],
+      ['db-shoulder-press', 3, '8–10', 18, 90],
+      ['lateral-raise', 4, '10–12', 8, 90],
+      ['face-pull', 3, '12', 15, 90],
+    ]),
+    day('Chân', 'Đùi trước, đùi sau, mông, bắp chân', [
+      ['squat', 4, '6–8', 80, 120],
+      ['rdl', 3, '8–10', 70, 120],
+      ['leg-press', 3, '10–12', 140, 120],
+      ['leg-extension', 3, '10–12', 40, 90],
+      ['leg-curl', 3, '10–12', 35, 90],
+      ['calf-raise', 4, '10–12', 50, 90],
+    ]),
+    day('Tay và bụng', 'Tay trước, tay sau, bụng', [
+      ['barbell-curl', 4, '8–10', 25, 90],
+      ['triceps-pushdown', 4, '10–12', 25, 90],
+      ['hammer-curl', 3, '10–12', 12, 90],
+      ['overhead-triceps', 3, '10–12', 18, 90],
+      ['hanging-knee-raise', 3, '12', 0, 90],
+    ]),
+    REST('Đi bộ nhẹ, ngủ đủ 7–8 tiếng'),
     REST('Giãn cơ 10–15 phút'),
   ],
   'male-slim': [

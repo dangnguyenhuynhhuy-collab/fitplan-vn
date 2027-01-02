@@ -109,7 +109,7 @@ function useAppStore() {
           weights: [{ date: toKey(new Date()), kg: profile.weightKg }],
         })
       },
-      startDemo(choice: Pick<Profile, 'gender' | 'goal'>) {
+      startDemo(choice: Pick<Profile, 'gender' | 'goal' | 'split'>) {
         const before = ref.current
         replaceAll(demoState(toKey(new Date()), before?.settings.theme ?? 'dark', choice))
         // Nạp nhầm lên hồ sơ thật thì lấy lại được ngay.
